@@ -1,0 +1,12 @@
+{
+  "name": "astro-design",
+  "version": "1.0.0",
+  "description": "Astro Design — Beyond the Orbit 3D Portfolio by Grigor & Finn",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --use-system-ca server.js"
+  },
+  "dependencies": {
+    "nodemailer": "^8.0.5"
+  }
+}

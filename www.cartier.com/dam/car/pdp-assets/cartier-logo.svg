@@ -1,0 +1,13 @@
+<svg width="240" height="45" viewBox="0 0 240 45" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="astroStar" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff8d6"/>
+      <stop offset="48%" stop-color="#ffd54f"/>
+      <stop offset="100%" stop-color="#e69500"/>
+    </linearGradient>
+    <filter id="starGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#ffb300" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <text x="120" y="31" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" font-size="25" letter-spacing="2" fill="url(#astroStar)" filter="url(#starGlow)">✦ Astro Design ✦</text>
+</svg>
