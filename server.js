@@ -355,7 +355,13 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  if (pathname.startsWith('/_next/')) {
+  if (
+    pathname.startsWith('/_next/') ||
+    pathname.startsWith('/images/') ||
+    pathname.startsWith('/uploads/') ||
+    pathname.startsWith('/locales/') ||
+    pathname === '/icon.svg'
+  ) {
     const remoteUrl = `https://www.armenien-tours.com${pathname}${parsedUrl.search || ''}`;
     proxyRemote(req, res, remoteUrl, null);
     return;
