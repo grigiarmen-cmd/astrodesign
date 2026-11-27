@@ -8658,25 +8658,34 @@
   header .search-icon {
     display: none !important;
   }
-  /* Crisp, high-contrast End Portal text ONLY (never blur the full-screen .portalLabel wrapper!) */
+  /* End Portal on white background -> crisp SOLID DARK BLACK font color */
   #__nuxt .portalLabel__title,
   #__nuxt .portalLabel__desc,
-  #__nuxt .portalLabel__cta {
-    color: #ffffff !important;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98), 0 0 24px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.95) !important;
+  #__nuxt .portalLabel__cta,
+  #__nuxt .portalLabel__text,
+  #__nuxt .portalLabel__text * {
+    color: #0a0f0d !important;
+    -webkit-text-fill-color: #0a0f0d !important;
+    mix-blend-mode: normal !important;
+    text-shadow: 0 0 14px rgba(255, 255, 255, 0.95), 0 1px 2px rgba(255, 255, 255, 0.9) !important;
   }
-  /* Crisp, legible bottom website title & DISCOVER over sparkling blue water (text-only shadow, no box overlay) */
+  /* Bottom website title & DISCOVER over bright cyan water -> SOLID PURE WHITE (override transparent wipe!) */
+  #__nuxt .landmarkLabel,
+  #__nuxt .landmarkLabel *,
   #__nuxt .landmarkLabel__line,
   #__nuxt .landmarkLabel__text,
   #__nuxt .landmarkLabel__cta {
     color: #ffffff !important;
-    font-weight: 500 !important;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.98), 0 0 18px rgba(0, 0, 0, 0.92), 0 0 4px rgba(0, 0, 0, 1) !important;
+    -webkit-text-fill-color: #ffffff !important;
+    mix-blend-mode: normal !important;
+    font-weight: 600 !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 16px rgba(0, 0, 0, 0.85) !important;
   }
   /* Crisp dark shadow for About screen text */
   #__nuxt .jungleAbout__title,
   #__nuxt .jungleAbout__text {
     color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
     text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9) !important;
   }
   #astroIframeLayer {
