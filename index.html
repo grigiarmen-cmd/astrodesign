@@ -8652,15 +8652,46 @@
   .mega-menu .mega-menu__link:hover {
     color: #00e676 !important;
   }
-  /* Make End Portal text crisp & legible even over the white portal transition */
-  #__nuxt [class*="endPortal"],
-  #__nuxt [class*="EndPortal"],
-  #__nuxt [class*="end-portal"],
-  #__nuxt [class*="end__"] {
-    background: rgba(6, 24, 16, 0.72) !important;
-    backdrop-filter: blur(8px);
-    padding: 24px 32px !important;
-    border-radius: 14px;
+  /* Hide leftover search icon next to CONTACT US */
+  .mega-menu__search,
+  .header-search-icon,
+  header .search-icon {
+    display: none !important;
+  }
+  /* Crisp, high-contrast End Portal (.portalLabel) even over the white portal transition */
+  #__nuxt .portalLabel {
+    background: rgba(5, 22, 16, 0.8) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 230, 118, 0.32);
+    border-radius: 16px;
+    padding: 28px 40px !important;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+  }
+  #__nuxt .portalLabel__title,
+  #__nuxt .portalLabel__desc,
+  #__nuxt .portalLabel__cta {
+    color: #ffffff !important;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9) !important;
+  }
+  /* Crisp, legible bottom website title & DISCOVER (.landmarkLabel) over sparkling blue water */
+  #__nuxt .landmarkLabel {
+    background: radial-gradient(ellipse at center, rgba(3, 18, 28, 0.78) 0%, rgba(3, 18, 28, 0.45) 58%, transparent 100%) !important;
+    padding: 16px 44px !important;
+    border-radius: 999px;
+  }
+  #__nuxt .landmarkLabel__line,
+  #__nuxt .landmarkLabel__text,
+  #__nuxt .landmarkLabel__cta {
+    color: #ffffff !important;
+    font-weight: 500 !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.98), 0 0 22px rgba(0, 0, 0, 0.85) !important;
+  }
+  /* Crisp dark backdrop for About screen text */
+  #__nuxt .jungleAbout__title,
+  #__nuxt .jungleAbout__text {
+    color: #ffffff !important;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85) !important;
   }
   #astroIframeLayer {
     position: fixed;
@@ -9051,7 +9082,7 @@
     <div class="astro-contact-head">
       <div>
         <h2>Contact Astro Design</h2>
-        <p class="astro-contact-sub">Grigor &amp; Finn &bull; <a href="tel:+491745976194">+49 174 5976194</a></p>
+        <p class="astro-contact-sub">Contact us and we will talk about the price &mdash; let&rsquo;s build your next website.</p>
       </div>
       <button type="button" class="astro-contact-x" id="astroContactClose" aria-label="Close">&times;</button>
     </div>
@@ -9197,6 +9228,248 @@
     var obs = new MutationObserver(patchMenuAndContact);
     var hdr = document.querySelector("header");
     if (hdr) obs.observe(hdr, { childList: true, subtree: true });
+  })();
+</script>
+
+<!-- Astro Design "OUR WEBSITES" & "ABOUT US" Top-Nav Modals -->
+<style>
+  .astro-nav-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 999992;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(4, 14, 10, 0.8);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    padding: 20px;
+  }
+  .astro-nav-modal.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .astro-nav-panel {
+    width: min(980px, 94vw);
+    max-height: 88vh;
+    overflow-y: auto;
+    background: linear-gradient(160deg, #081a12 0%, #0d2b1e 100%);
+    border: 1px solid rgba(0, 230, 118, 0.35);
+    border-radius: 16px;
+    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65);
+    color: #fff;
+    font-family: system-ui, -apple-system, sans-serif;
+    padding: 26px 28px 30px;
+  }
+  .astro-nav-panel--sm {
+    width: min(640px, 94vw);
+  }
+  .astro-nav-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .astro-nav-head h2 {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ffe066;
+  }
+  .astro-sites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .astro-site-tile {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .astro-site-tile:hover {
+    transform: translateY(-4px);
+    border-color: #00e676;
+  }
+  .astro-site-tile img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    background: #111;
+    cursor: pointer;
+  }
+  .astro-site-tile__body {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .astro-site-tile__title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .astro-site-tile__sub {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .astro-site-tile__btns {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .astro-site-tile__btn {
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    border: 0;
+  }
+  .astro-site-tile__btn--live {
+    background: #00e676;
+    color: #05180d;
+  }
+  .astro-site-tile__btn--ext {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
+  .astro-about-copy p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.88);
+    margin: 0 0 14px;
+  }
+  .astro-about-copy p.lead {
+    font-size: 17px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+</style>
+
+<div id="astroWebsitesModal" class="astro-nav-modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="astro-nav-panel">
+    <div class="astro-nav-head">
+      <h2>&#10022; Our Websites</h2>
+      <button type="button" class="astro-contact-x" data-close-nav="astroWebsitesModal" aria-label="Close">&times;</button>
+    </div>
+    <div class="astro-sites-grid" id="astroSitesGrid"></div>
+  </div>
+</div>
+
+<div id="astroAboutModal" class="astro-nav-modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="astro-nav-panel astro-nav-panel--sm">
+    <div class="astro-nav-head">
+      <h2>&#10022; About Astro Design</h2>
+      <button type="button" class="astro-contact-x" data-close-nav="astroAboutModal" aria-label="Close">&times;</button>
+    </div>
+    <div class="astro-about-copy">
+      <p class="lead">Astro Design was born from the shared vision of Grigor and Finn &mdash; two friends building bold, modern websites that turn ideas into unforgettable digital experiences.</p>
+      <p>Together, we combine sharp design with clean, fast code to craft bespoke websites for brands, studios, and businesses that refuse to blend in &mdash; from sleek portfolios and local favorites to interactive 3D worlds.</p>
+      <p>Interested in your own website? Contact us and we will talk about the price.</p>
+      <button type="button" class="astro-contact-submit" id="astroAboutToContact" style="width:100%;">Contact Us</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var PORTFOLIO = [
+      { title: "Armenien Tours", sub: "Discover the Land of Wonders", url: "https://www.armenien-tours.com/", img: "/fable/webgl/jungle/thumbnails/sites/armenien-tours.png" },
+      { title: "Pizza King", sub: "Schleswig Lieferservice", url: "https://pizzakingschleswig.vercel.app/", img: "/fable/webgl/jungle/thumbnails/sites/pizza-king.png" },
+      { title: "Tonoyans Studio", sub: "Hair & Beauty Schleswig", url: "https://www.tonoyans-studio.com/", img: "/fable/webgl/jungle/thumbnails/sites/tonoyans-studio.png" },
+      { title: "My Next Trip", sub: "Premium Travel Experiences", url: "https://mynexttrip-alpha.vercel.app/", img: "/fable/webgl/jungle/thumbnails/sites/my-next-trip.png" },
+      { title: "Aura AI", sub: "Intelligent Assistant", url: "https://auraai-fawn.vercel.app/", img: "/fable/webgl/jungle/thumbnails/sites/aura-ai.png" },
+      { title: "Kinetic", sub: "Editorial & Art Photography", url: "https://kinetic-rho-smoky.vercel.app/", img: "/fable/webgl/jungle/thumbnails/sites/kinetic.png" }
+    ];
+
+    var grid = document.getElementById("astroSitesGrid");
+    var webModal = document.getElementById("astroWebsitesModal");
+    var aboutModal = document.getElementById("astroAboutModal");
+    if (!grid || !webModal || !aboutModal) return;
+
+    function openNavModal(m) {
+      m.classList.add("is-open");
+      m.setAttribute("aria-hidden", "false");
+    }
+    function closeNavModal(m) {
+      m.classList.remove("is-open");
+      m.setAttribute("aria-hidden", "true");
+    }
+
+    PORTFOLIO.forEach(function (item) {
+      var tile = document.createElement("div");
+      tile.className = "astro-site-tile";
+      tile.innerHTML =
+        '<img src="' + item.img + '" alt="' + item.title + '"/>' +
+        '<div class="astro-site-tile__body">' +
+          '<div class="astro-site-tile__title">' + item.title + '</div>' +
+          '<div class="astro-site-tile__sub">' + item.sub + '</div>' +
+          '<div class="astro-site-tile__btns">' +
+            '<button type="button" class="astro-site-tile__btn astro-site-tile__btn--live">Live Preview</button>' +
+            '<a class="astro-site-tile__btn astro-site-tile__btn--ext" href="' + item.url + '" target="_blank" rel="noopener noreferrer">Open &#8599;</a>' +
+          '</div>' +
+        '</div>';
+      var openLive = function () {
+        closeNavModal(webModal);
+        if (window.__astroOpenSiteModal) window.__astroOpenSiteModal(item.url);
+        else window.open(item.url, "_blank", "noopener,noreferrer");
+      };
+      tile.querySelector("img").addEventListener("click", openLive);
+      tile.querySelector(".astro-site-tile__btn--live").addEventListener("click", openLive);
+      grid.appendChild(tile);
+    });
+
+    document.querySelectorAll("[data-close-nav]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var target = document.getElementById(btn.getAttribute("data-close-nav"));
+        if (target) closeNavModal(target);
+      });
+    });
+    [webModal, aboutModal].forEach(function (m) {
+      m.addEventListener("click", function (ev) { if (ev.target === m) closeNavModal(m); });
+    });
+    window.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") { closeNavModal(webModal); closeNavModal(aboutModal); }
+    });
+    var toContact = document.getElementById("astroAboutToContact");
+    if (toContact) {
+      toContact.addEventListener("click", function () {
+        closeNavModal(aboutModal);
+        if (window.__astroOpenContact) window.__astroOpenContact();
+      });
+    }
+
+    // Wire top nav links OUR WEBSITES and ABOUT US
+    document.addEventListener("click", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest("a") : null;
+      if (!a) return;
+      var href = a.getAttribute("href") || "";
+      if (href === "#our-websites") {
+        ev.preventDefault();
+        openNavModal(webModal);
+      } else if (href === "#about-us") {
+        ev.preventDefault();
+        openNavModal(aboutModal);
+      }
+    });
   })();
 </script>
 
