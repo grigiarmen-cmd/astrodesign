@@ -9376,8 +9376,8 @@
       <button type="button" class="astro-contact-x" data-close-nav="astroAboutModal" aria-label="Close">&times;</button>
     </div>
     <div class="astro-about-copy">
-      <p class="lead">Astro Design was born from the shared vision of Grigor and Finn &mdash; two friends building bold, modern websites that turn ideas into unforgettable digital experiences.</p>
-      <p>Together, we combine sharp design with clean, fast code to craft bespoke websites for brands, studios, and businesses that refuse to blend in &mdash; from sleek portfolios and local favorites to interactive 3D worlds.</p>
+      <p class="lead">Astro Design was born from a bold creative vision &mdash; crafting modern websites that turn ideas into unforgettable digital experiences.</p>
+      <p>At Astro Design, we combine sharp aesthetics with clean, fast code to craft bespoke websites for brands, studios, and businesses that refuse to blend in &mdash; from sleek portfolios and local favorites to interactive 3D worlds.</p>
       <p>Interested in your own website? Contact us and we will talk about the price.</p>
       <button type="button" class="astro-contact-submit" id="astroAboutToContact" style="width:100%;">Contact Us</button>
     </div>
@@ -9462,7 +9462,12 @@
         openNavModal(webModal);
       } else if (href === "#about-us") {
         ev.preventDefault();
-        openNavModal(aboutModal);
+        var inAppAbout = document.querySelector("#__nuxt .headerBlock__about");
+        if (inAppAbout && !inAppAbout.classList.contains("headerBlock__about--hidden")) {
+          inAppAbout.click();
+        } else {
+          openNavModal(aboutModal);
+        }
       }
     });
   })();
